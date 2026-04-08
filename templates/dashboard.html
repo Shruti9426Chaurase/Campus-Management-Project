@@ -98,9 +98,8 @@
 </div>
 
 <script>
-    // Pass data to JS for charts
-    window.availableCount = {{ available }};
-    window.occupiedCount = {{ occupied }};
+    // Pass data to JS for charts - safe Jinja values
+    window.availableCount = {{ available|default(0)|int }};
+    window.occupiedCount = {{ occupied|default(0)|int }};
 </script>
 {% endblock %}
-

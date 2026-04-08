@@ -1,42 +1,41 @@
 {% extends "base.html" %}
 
-{% block title %}Register - Smart Parking{% endblock %}
+{% block title %}Register - Smart Parking System{% endblock %}
+
+{% block page_header %}
+<div class="page-title">
+    <i class="fas fa-user-plus me-3"></i> Create Account
+</div>
+{% endblock %}
 
 {% block content %}
-<div class="auth-container">
-    <div class="auth-card card">
-        <div class="auth-logo">
-            <i class="fas fa-user-plus fa-4x mb-4" style="color: #22C55E;"></i>
-            <h1>Create Account</h1>
-            <p class="text-muted mb-4">Join Smart Parking System</p>
-        </div>
-        
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-parking me-2"></i>Join Smart Parking</h3>
+        <p>Create your parking account</p>
+    </div>
+    <div class="card-body">
         <form method="POST">
             <div class="form-group">
-                <label for="email" class="form-label fw-bold">Email</label>
-                <input type="email" class="form-control" id="email" name="email" required>
+                <label for="email">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="your@email.com">
             </div>
-            
             <div class="form-group">
-                <label for="password" class="form-label fw-bold">Password</label>
-                <input type="password" class="form-control" id="password" name="password" required minlength="6">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required placeholder="Minimum 6 chars">
             </div>
-            
             <div class="form-group">
-                <label for="role" class="form-label fw-bold">Role</label>
+                <label for="role">Role</label>
                 <select class="form-control" id="role" name="role">
-                    <option value="user">Driver (User)</option>
+                    <option value="user">Driver</option>
                     <option value="admin">Admin</option>
                 </select>
             </div>
-            
-            <button type="submit" class="btn btn-primary w-100 mt-3">Register</button>
+            <button type="submit" class="btn btn-primary w-100">Register <i class="fas fa-arrow-right ms-2"></i></button>
         </form>
-        
         <div class="text-center mt-4">
-            <p>Already have an account? <a href="{{ url_for('login') }}" class="text-green fw-bold">Sign in</a></p>
+            <p>Already have account? <a href="{{ url_for('login') }}">Sign in</a></p>
         </div>
     </div>
 </div>
 {% endblock %}
-
