@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Smart Parking{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card card">
+        <div class="auth-logo">
+            <i class="fas fa-user-plus fa-4x mb-4" style="color: #22C55E;"></i>
+            <h1>Create Account</h1>
+            <p class="text-muted mb-4">Join Smart Parking System</p>
+        </div>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label for="email" class="form-label fw-bold">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label fw-bold">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required minlength="6">
+            </div>
+            
+            <div class="form-group">
+                <label for="role" class="form-label fw-bold">Role</label>
+                <select class="form-control" id="role" name="role">
+                    <option value="user">Driver (User)</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100 mt-3">Register</button>
+        </form>
+        
+        <div class="text-center mt-4">
+            <p>Already have an account? <a href="{{ url_for('login') }}" class="text-green fw-bold">Sign in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

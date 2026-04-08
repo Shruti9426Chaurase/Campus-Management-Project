@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+<div class="page-title">
+    <i class="fas fa-tachometer-alt me-3"></i>
+    Dashboard
+</div>
+<p class="text-muted mb-4">Welcome back, {{ current_user.email }}! Here's what's happening with parking.</p>
+{% endblock %}
+
+{% block content %}
+<div class="card-stats">
+    <div class="card stat-item">
+        <i class="fas fa-parking fa-2x available mb-2"></i>
+        <span class="stat-number available">{{ available }}</span>
+        <span>Available Slots</span>
+    </div>
+    <div class="card stat-item">
+        <i class="fas fa-car fa-2x text-warning mb-2"></i>
+        <span class="stat-number" style="color: #F59E0B;">{{ occupied }}</span>
+        <span>Occupied Slots</span>
+    </div>
+    <div class="card stat-item">
+        <i class="fas fa-hashtag fa-2x mb-2"></i>
+        <span class="stat-number">{{ total }}</span>
+        <span>Total Slots</span>
+    </div>
+    {% if current %}
+    <div class="card stat-item">
+        <i class="fas fa-map-marker-alt fa-2x text-primary mb-2"></i>
+        <span class="stat-number" style="color: #3B82F6;">{{ current.slot.slot_number }}</span>
+        <span>Current Booking</span>
+    </div>
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-pie me-2"></i>Occupancy Overview
+            </div>
+            <div class="chart-container">
+                <canvas id="occupancyChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-bar me-2"></i>Weekly Usage
+            </div>
+            <div class="chart-container">
+                <canvas id="usageChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-clock me-2"></i>Recent Activity
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Slot</th>
+                            <th>Vehicle</th>
+                            <th>Entry Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in recent %}
+                        <tr>
+                            <td>{{ booking.slot.slot_number }}</td>
+                            <td>{{ booking.vehicle_number }}</td>
+                            <td>{{ booking.entry_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>
+                                {% if not booking.exit_time %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Completed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-center text-muted py-4">No recent bookings</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pass data to JS for charts
+    window.availableCount = {{ available }};
+    window.occupiedCount = {{ occupied }};
+</script>
+{% endblock %}
+

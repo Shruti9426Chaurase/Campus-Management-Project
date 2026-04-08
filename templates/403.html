@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+<div class="page-title" style="color: #EF4444;">
+    <i class="fas fa-ban me-3"></i>
+    Access Denied (403)
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="card auth-card text-center p-5">
+        <i class="fas fa-shield-alt fa-5x text-danger mb-4"></i>
+        <h1 class="mb-3">Forbidden</h1>
+        <p class="lead mb-4">You don't have permission to access this page.</p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+            <i class="fas fa-home me-2"></i>Go to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+<div class="page-title">
+    <i class="fas fa-parking me-3"></i>
+    Parking Slots
+</div>
+<p class="text-muted mb-4">Click available slots (green) to book. Updates every 10 seconds.</p>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-th-large me-2"></i>Live Parking Grid (20 Slots)</span>
+        <span class="badge bg-success">{{ slots|selectattr('status', 'equalto', 'available')|list|length }} Available</span>
+    </div>
+    <div class="slots-grid">
+        {% for slot in slots %}
+        <div class="slot {{ slot.status }}" data-slot-id="{{ slot.id }}">
+            <div class="slot-number">{{ slot.slot_number }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <button class="btn btn-secondary" onclick="updateSlots()">
+            <i class="fas fa-sync-alt me-2"></i>Refresh Now
+        </button>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">Status Legend</div>
+            <div class="card-body text-center">
+                <div class="slot available mb-3 d-inline-block"><div class="slot-number">Available</div></div>
+                <div class="slot occupied mb-3 d-inline-block ms-4"><div class="slot-number">Occupied</div></div>
+                <p class="mt-3 text-muted">Click green slots to book instantly</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

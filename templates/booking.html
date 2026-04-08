@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+<div class="page-title">
+    <i class="fas fa-calendar-check me-3"></i>
+    Book Slot {{ slot.slot_number }}
+</div>
+<p class="text-muted mb-4">Confirm your parking booking. Slot is currently available.</p>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card text-center p-5">
+            <i class="fas fa-parking fa-6x available mb-4"></i>
+            <h2 class="mb-1">{{ slot.slot_number }}</h2>
+            <p class="text-muted mb-4">Available - Ready for booking</p>
+            <div class="slot available d-inline-block px-4 py-3" style="font-size: 24px;">
+                <strong>{{ slot.slot_number }}</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <form method="POST" action="">
+                <div class="form-group">
+                    <label class="form-label fw-bold">Vehicle Number</label>
+                    <input type="text" class="form-control" name="vehicle" placeholder="e.g. ABC1234" required pattern="[A-Z0-9]{6,10}">
+                    <small class="text-muted">Enter your license plate number</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label fw-bold">Booking Time</label>
+                    <input type="datetime-local" class="form-control" name="entry_time" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-lock me-2"></i>Confirm & Book Slot
+                </button>
+            </form>
+            <div class="text-center mt-4">
+                <a href="{{ url_for('slots') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Choose Another Slot
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

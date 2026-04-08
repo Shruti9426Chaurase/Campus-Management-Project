@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+<div class="page-title">
+    <i class="fas fa-cogs me-3"></i>
+    Admin Panel
+</div>
+<p class="text-muted mb-4">Manage parking slots and view all bookings.</p>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-plus-circle me-2"></i>Add New Slot
+            </div>
+            <form method="POST" action="{{ url_for('admin_add_slot') }}">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="form-label">Slot Number</label>
+                        <input type="text" class="form-control" name="slot_number" placeholder="e.g. Slot-21" required>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Add Slot
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <span><i class="fas fa-parking me-2"></i>Parking Slots ({{ slots|length }})</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Slot Number</th>
+                            <th>Status</th>
+                            <th>Bookings</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for slot in slots %}
+                        <tr>
+                            <td><strong>{{ slot.slot_number }}</strong></td>
+                            <td>
+                                <span class="badge {{ 'bg-success' if slot.status == 'available' else 'bg-danger' }}">
+                                    {{ slot.status.title() }}
+                                </span>
+                            </td>
+                            <td>{{ slot.bookings|length }}</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('admin_reset', slot_id=slot.id) }}" class="d-inline" onsubmit="return confirm('Reset this slot?')">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-undo"></i> Reset
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-list me-2"></i>All Bookings ({{ bookings|length }})
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Slot</th>
+                            <th>Vehicle</th>
+                            <th>Entry</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in bookings|reverse %}
+                        <tr>
+                            <td>{{ b.user.email }}</td>
+                            <td>{{ b.slot.slot_number }}</td>
+                            <td>{{ b.vehicle_number }}</td>
+                            <td>{{ b.entry_time.strftime('%H:%M %m/%d') }}</td>
+                            <td>{% if b.exit_time %}Completed{% else %}<span class="badge bg-warning">Active</span>{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
